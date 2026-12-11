@@ -24,6 +24,8 @@ python -m interfaces.status_cli --plugin-root <plugin_root>
     "raw_entries_count": 42,
     "alias_records_total": 28,
     "alias_records_active": 25,
+    "alias_records_completed": 2,
+    "alias_records_removed": 1,
     "alias_records_archived": 3,
     "alias_per_shard": {
       "projects": 12,

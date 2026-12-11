@@ -43,7 +43,7 @@ python -m interfaces.index_cli rebuild --plugin-root <path> --shard projects
 ```
 
 ### `--include-archived`
-archived フラグ付きのレコードも `_index.md` に含める。
+`archive_status` が `active` 以外（`completed` / `removed`）のレコードも `_index.md` に含める。
 
 ```bash
 python -m interfaces.index_cli rebuild --plugin-root <path> --include-archived

@@ -1,11 +1,11 @@
 ---
 name: wiki-client-remove
-description: 得意先を論理削除（archived フラグ）。取引終了時に使用。
+description: 得意先を論理削除（archive_status を removed にする）。取引終了時に使用。
 ---
 
 # /wiki-client-remove
 
-得意先を archived フラグで論理削除します。
+得意先を `archive_status: removed` で論理削除します。
 
 ## 動作
 

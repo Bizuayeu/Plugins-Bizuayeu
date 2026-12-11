@@ -21,7 +21,8 @@ python -m interfaces.backup_cli \
   [--label LABEL] [--has-attachment] \
   [--raw-query "gmail query string"] \
   [--max-messages N] \
-  [--no-resume]
+  [--no-resume] \
+  [--config-dir <path>] [--state-dir <path>] [--account-label <short-name>]
 ```
 
 ## パラメータ
@@ -37,6 +38,9 @@ python -m interfaces.backup_cli \
 - `--raw-query`: 生Gmail検索クエリ（他の条件を上書き）
 - `--max-messages`: 取得上限
 - `--no-resume`: 前回の state を無視して新規実行
+- `--config-dir`: token の置き場（デフォルト: Platform 固有）
+- `--state-dir`: 再開用 state の置き場（デフォルト: config ディレクトリ配下の `state/`）
+- `--account-label`: token ファイル名用の短縮ラベル。`/gmail-auth` の `--label` と同じ値を渡す（デフォルト: email のローカル部）
 
 ## 実行例: togami-log@ の 2026年4月分を BusinessWiki に保存
 

@@ -66,7 +66,7 @@ python -m interfaces.archive_cli execute \
 ```
 
 これにより：
-1. resolver で archived = True にマーク
+1. resolver の `archive_status` が `completed` になる
 2. target_path を `shards/projects/<slug>/_project.md` → `archive/projects/<slug>/_project.md` に更新
 3. ファイルシステム上で `shards/projects/<slug>/` → `archive/projects/<slug>/` に移動
 
@@ -99,5 +99,5 @@ JSON 出力を解析してユーザーに報告：
 
 ## 注意事項
 
-- アーカイブ後も得意先 / 取引先 / 知見記事からの wikilink は有効（resolver に archived=True で残るため）
-- アーカイブを取り消したい場合は resolver_cli edit で archived フラグを操作 + 手動でファイル戻し
+- アーカイブ後は得意先 / 取引先 / 知見記事からの `[[projects/<slug>]]` を `[[archive/projects/<slug>]]` へ張り替える必要がある（`/wiki-verify-links` が stale として検出する）
+- 今の CLI にアーカイブを取り消す手段は無い（取り消すときは `_alias_resolver.md` を手で直し、ファイルも手で戻す）

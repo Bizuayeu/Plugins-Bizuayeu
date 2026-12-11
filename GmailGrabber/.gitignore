@@ -16,6 +16,8 @@ htmlcov/
 # OAuth secrets (NEVER commit)
 client_secret*.json
 token*.json
+sa_key*.json
+*service-account*.json
 credentials/
 *.token
 .oauth_cache/

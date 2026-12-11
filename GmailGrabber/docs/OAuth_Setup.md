@@ -81,7 +81,7 @@ PYTHONPATH=scripts python -m interfaces.auth_cli \
 3. 「GmailGrabber が Google アカウントへのアクセスをリクエストしています」→「許可」
 4. 「認証フローが完了しました」の画面 → ブラウザを閉じる
 
-成功すると `~/.config/gmailgrabber/token_<label>.json` が保存され、以後は自動で使われます (有効期限切れ時は refresh token で自動更新)。
+成功すると config ディレクトリに `token_<label>.json` が保存され（config ディレクトリは Windows が `%APPDATA%/GmailGrabber`、Unix が `~/.config/gmailgrabber`。`--config-dir` で上書き可）、以後は自動で使われます (有効期限切れ時は refresh token で自動更新)。
 
 ## トラブルシューティング
 

@@ -1,4 +1,4 @@
-# GmailGrabber (v0.2.0)
+# GmailGrabber (v0.3.0)
 
 Clean Architecture × TDD で構築する Gmail バックアップツール。
 個人 OAuth 認証と Workspace Service Account + DWD (Domain-Wide Delegation) の
@@ -86,11 +86,13 @@ GmailGrabber/
 1. [docs/OAuth_Setup.md](docs/OAuth_Setup.md) 参照。Google Cloud Console で Gmail API を有効化し、`client_secret.json` を取得
 2. 認証:
    ```bash
-   /gmail-auth --email user@example.com
+   /gmail-auth --email user@example.com \
+               --client-secret /path/to/client_secret.json
    ```
 3. バックアップ:
    ```bash
    /gmail-backup --email user@example.com \
+                 --client-secret /path/to/client_secret.json \
                  --after 2026/04/01 --before 2026/04/12 \
                  --output-dir /path/to/data/2026-04 \
                  --format eml
@@ -101,8 +103,8 @@ GmailGrabber/
 1. [docs/Multi_User_Setup.md](docs/Multi_User_Setup.md) 参照。Service Account の作成と DWD 設定
 2. 一括バックアップ:
    ```bash
-   /gmail-multi-backup --sa-key /path/to/sa-key.json \
-                       --users user1@corp.com,user2@corp.com \
+   /gmail-multi-backup --service-account-key /path/to/sa-key.json \
+                       --impersonate-users user1@corp.com,user2@corp.com \
                        --after 2026/04/01 \
                        --output-dir /path/to/data/2026-04
    ```
@@ -149,6 +151,11 @@ python -m ruff format scripts/
 ---
 
 ## Changelog
+
+### v0.3.0 (2026-08-25)
+
+- **lint の拡張**: ruff の select を `E,W,F,I` から `E4,E7,E9,F,I,UP,N,B,SIM,PTH` の 10 集合へ広げ、出た指摘を 0 にした（大半は `typing.Dict/List/Optional` から組込み総称・`X | None` への書き換え。`try/except: pass` を `contextlib.suppress` へ）
+- **formatter の統一**: ワークスペース既定（88 桁・クオート正規化）へ再整形。挙動の変更なし
 
 ### v0.2.0 (2026-04-12)
 

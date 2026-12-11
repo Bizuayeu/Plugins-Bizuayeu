@@ -76,14 +76,14 @@ python -m interfaces.resolver_cli {add,edit,remove,list,find} ...
       "aliases": ["○○MS", "2026-003"],
       "shard": "projects",
       "target_path": "shards/projects/MaruMaru/_project.md",
-      "archived": false
+      "archive_status": "active"
     }
   ]
 }
 ```
 
 オプション:
-- `--include-archived`: archived = True も含める
+- `--include-archived`: `archive_status` が `completed` / `removed` のレコードも含める（既定は `active` のみ）
 - `--shard <kind>`: 指定シャードのみ
 
 ### find
@@ -157,6 +157,8 @@ python -m interfaces.status_cli --plugin-root <path>
     "raw_entries_count": 42,
     "alias_records_total": 28,
     "alias_records_active": 25,
+    "alias_records_completed": 2,
+    "alias_records_removed": 1,
     "alias_records_archived": 3,
     "alias_per_shard": {
       "projects": 12,
@@ -169,7 +171,7 @@ python -m interfaces.status_cli --plugin-root <path>
 }
 ```
 
-`alias_per_shard` はアクティブレコードのみカウント。
+`alias_per_shard` はアクティブレコードのみカウント。`alias_records_archived` は `completed` と `removed` の合計。
 
 ---
 
@@ -218,3 +220,76 @@ python -m interfaces.archive_cli {plan,execute} --plugin-root <path> --project <
 - 既にアーカイブ済み → exit 1
 - 移動先ディレクトリ既存 → exit 1
 - 移動元ディレクトリ不存在（`--no-move` なしの場合）→ exit 1
+
+---
+
+## index_cli
+
+```bash
+python -m interfaces.index_cli rebuild --plugin-root <path> [--shard all|<kind>] [--include-archived]
+```
+
+### rebuild（全シャード: `--shard all`、既定）
+
+ルートと全シャードの `_index.md` を再生成する。
+
+```json
+{
+  "status": "ok",
+  "action": "rebuild_all",
+  "counts": {
+    "projects": 12,
+    "clients": 8,
+    "vendors": 4,
+    "knowledge": 1
+  }
+}
+```
+
+### rebuild（単一シャード: `--shard <kind>`）
+
+指定シャードの `_index.md` だけを再生成する（ルートは更新しない）。
+
+```json
+{
+  "status": "ok",
+  "action": "rebuild_shard",
+  "shard": "projects",
+  "count": 12
+}
+```
+
+オプション:
+- `--include-archived`: `archive_status` が `completed` / `removed` のレコードも含める。効くのは `--shard all` の時だけ（単一シャードは常に `active` のみ）
+
+### 失敗ケース
+
+- `BusinessCuratorError`（resolver の読み込み失敗など）→ exit 1
+
+---
+
+## quality_cli
+
+```bash
+python -m interfaces.quality_cli verify-wikilinks --plugin-root <path>
+```
+
+### verify-wikilinks
+
+`shards/` と `archive/` 配下の `.md`（`_` で始まるファイルを除く）から `[[...]]` を抜き出し、resolver と突き合わせる。判定規則は `commands/wiki-verify-links.md` を参照。
+
+```json
+{
+  "status": "ok",
+  "total_links": 10,
+  "valid": 8,
+  "broken_count": 1,
+  "stale_count": 1,
+  "broken": [{"file": "shards/projects/X/topic-a.md", "link": "vendors/Unknown"}],
+  "stale": [{"file": "shards/vendors/Y.md", "link": "projects/CompletedProject"}]
+}
+```
+
+### 失敗ケース
+
+- 処理中の例外 → exit 1

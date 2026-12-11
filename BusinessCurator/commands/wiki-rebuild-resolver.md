@@ -1,11 +1,11 @@
 ---
 name: wiki-rebuild-resolver
-description: alias resolver を再構築（resolver_cli list で全レコードを取得し、必要に応じて手動編集 → resolver_cli rebuild 相当の操作）。
+description: alias resolver の全件確認と不整合の報告（resolver_cli list で全レコードを取得し、不整合があれば manager 系コマンドでの修正を提案する）。
 ---
 
 # /wiki-rebuild-resolver
 
-エイリアスリゾルバを確認・再構築します。
+エイリアスリゾルバの全件を確認し、不整合を報告します。
 
 ## 動作
 

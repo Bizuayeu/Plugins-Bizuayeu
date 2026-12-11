@@ -1,7 +1,7 @@
 # Manual E2E Scenarios
 
 自動テストでは検証しきれない md スキル経由の対話フローを、手動で再現するためのシナリオ集です。
-4/16 Curator Family 発表のデモシナリオもここに集約します。
+2026-04-16 の Curator Family 発表で使ったデモシナリオも末尾に残しています。
 
 ---
 
@@ -94,7 +94,7 @@ ls archive/projects/MaruMaru/
 **期待結果**:
 - `shards/projects/MaruMaru/` が消えている
 - `archive/projects/MaruMaru/` に全ファイル移動
-- resolver の archived フラグが立つ
+- resolver の `archive_status` が `completed` になる
 - target_path が `archive/projects/MaruMaru/_project.md` に更新
 
 ---
@@ -150,9 +150,9 @@ python -m interfaces.triage_cli --plugin-root .
 
 ---
 
-## 4/16 Curator Family 発表用デモシナリオ
+## 2026-04-16 の Curator Family 発表で使ったデモシナリオ
 
-**目的**: 5分以内で Clean Architecture × TDD × md/python 二層分離の価値を伝える。
+**目的**（当時）: 5分以内で Clean Architecture × TDD × md/python 二層分離の価値を伝える。
 
 ### Demo Track
 

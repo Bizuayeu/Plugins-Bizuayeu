@@ -24,8 +24,10 @@ description: BusinessCurator - エンタープライズ向けビジネスメー�
 
 ## ディレクトリ構造
 
+運用 wiki インスタンス（`<plugin_root>`）側の構成。プラグイン本体（`BusinessCurator/`）には置かれない。
+
 ```
-BusinessCurator/
+<plugin_root>/
   _root.md                  ← ルート wiki
   _alias_resolver.md          ← 全シャード統合エイリアス解決器
   triage_logs/              ← 振り分け履歴

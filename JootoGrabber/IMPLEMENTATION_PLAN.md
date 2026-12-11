@@ -18,7 +18,7 @@ Jooto API からボード/タスクを取得し、BusinessCurator が吸収可�
 
 ## 成果物
 
-`[済]` は実体あり、`[未]` は未作成（2026-07-26 のドキュメントチェックで確認）。
+`[済]` は実体あり、`[未]` は未作成（2026-12-11 に実体と照合）。
 
 ```
 JootoGrabber/
@@ -37,11 +37,13 @@ JootoGrabber/
 │   │   └── sync_state.py           [未] ← 差分判定ロジック（Stage 3）
 │   ├── application/
 │   │   ├── boards.py               [済] ← ボード一覧取得（計画名 fetch_boards.py）
-│   │   ├── backup.py               [済] ← 単一ボード全タスク取得（計画名 fetch_tasks.py）
-│   │   └── sync_usecase.py         [未] ← 差分同期（Stage 3）
-│   ├── infrastructure/             [済] ※現状 __init__.py のみ
-│   │   ├── jooto_client.py         [未] ← HTTP クライアント（認証・retry・rate limit）
-│   │   └── storage.py              [未] ← data/jooto/ への JSON 書き出し
+│   │   ├── backup.py               [済] ← 単一ボード全タスク取得＋差分スキップ判定 should_skip（計画名 fetch_tasks.py）
+│   │   └── sync_usecase.py         [未] ← 差分同期（Stage 3。実体は backup.py と infrastructure/sync_state.py）
+│   ├── infrastructure/             [済]
+│   │   ├── jooto_client.py         [済] ← HTTP クライアント（認証・401/403/429 の例外対応付け。retry は未実装）
+│   │   ├── storage.py              [済] ← data/jooto/ への JSON 書き出し
+│   │   ├── sync_state.py           [済] ← _sync_state.json の読み書き（Stage 3）
+│   │   └── config.py / env_loader.py / paginator.py / slug.py / urllib_transport.py  [済]
 │   ├── interfaces/                 [済] ← cli.py 単体ではなくコマンド別に分割
 │   │   ├── auth_cli.py             [済]
 │   │   ├── backup_cli.py           [済]
@@ -89,7 +91,7 @@ JootoGrabber/
 **Tests**:
 - unit: sync_state の読み書き・破損時の再構築
 - integration: 2段階フェッチで差分のみ更新されることを確認
-**Status**: Not Started（2026-07-26 のドキュメントチェックで実体なしを確認。`commands/jooto-sync.md`・`scripts/domain/sync_state.py`・`scripts/application/sync_usecase.py` はいずれも未作成。全件取得の `/jooto-backup` のみで運用中のため、差分同期が実際に要るかの判断も未了）
+**Status**: Complete（f8e7ab2。形は計画と違う：`{output}/_sync_state.json` 1 つにボードごとの `board.updated_at` を記録し、変化の無いボードはスキップ、変化したボードは全タスクを取り直す（削除タスクは全件再取得で反映）。強制再取得は `/jooto-backup --force`。`jooto-sync.md`・`domain/sync_state.py`・`sync_usecase.py` は作らず `/jooto-backup` に組み込んだ）
 
 ## Stage 4: Rate Limit & Reliability
 

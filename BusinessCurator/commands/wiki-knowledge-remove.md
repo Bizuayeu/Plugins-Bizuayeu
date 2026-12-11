@@ -1,11 +1,11 @@
 ---
 name: wiki-knowledge-remove
-description: 知見カテゴリを論理削除（archived フラグ）。安易な削除は推奨しない。
+description: 知見カテゴリを論理削除（archive_status を removed にする）。安易な削除は推奨しない。
 ---
 
 # /wiki-knowledge-remove
 
-知見カテゴリを archived フラグで論理削除します。
+知見カテゴリを `archive_status: removed` で論理削除します。
 
 ## 動作
 

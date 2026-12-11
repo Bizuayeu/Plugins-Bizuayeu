@@ -12,8 +12,12 @@ Gmail アカウントに存在する全ラベル (system + user) を JSON で出
 ```bash
 python -m interfaces.labels_cli \
   --email <address> \
-  --client-secret <path>
+  --client-secret <path> \
+  [--config-dir <path>] [--account-label <short-name>]
 ```
+
+- `--config-dir`: token の置き場（デフォルト: Platform 固有）
+- `--account-label`: token ファイル名用の短縮ラベル。`/gmail-auth` の `--label` と同じ値を渡す（デフォルト: email のローカル部）
 
 ## 実行例
 

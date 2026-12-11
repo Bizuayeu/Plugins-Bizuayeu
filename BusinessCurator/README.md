@@ -84,20 +84,20 @@ BusinessCurator/
   pyproject.toml
   BusinessCurator_ImplementationPlan.md       ← 業務観点
   BusinessCurator_TDDImplementationPlan.md    ← 実装観点
-  _root.md                                    ← ルート wiki
-  _alias_resolver.md                            ← 全シャード統合エイリアス解決器
 
   skills/wiki/                                ← 12 skill md
   commands/                                   ← 23 command md
 
   scripts/                                    ← Clean Architecture 実装
     domain/                                   ← 純粋型・例外・Protocol・IndexEntry
-    application/                              ← UseCase (resolver/archive/quality/indexing/status)
+    application/                              ← UseCase (resolver/archive/quality/indexing/status/ingest/triage)
     infrastructure/                           ← 実 I/O アダプタ・migrations
     interfaces/                               ← CLI (Composition Root)
-    test/                                     ← 645 tests
+    test/                                     ← pytest（件数は pytest が SSoT）
 
   ── 以下は wiki インスタンス側（実行時に plugin_root 起点で生成、配布物ではない）──
+  _root.md                                    ← ルート wiki
+  _alias_resolver.md                          ← 全シャード統合エイリアス解決器
   data/                                       ← 生メール (.eml/.mbox、変更不可)
   inbox/
     raw-entries/                              ← ingest 出力
@@ -169,7 +169,7 @@ python -m pytest scripts/test/skill_structure_tests/ -v   # md 構造
 
 # 統計
 python -m pytest scripts/test/ -q --no-cov
-# → 645 passed
+# → N passed（件数は pytest が SSoT）
 ```
 
 ### 静的解析
@@ -200,7 +200,7 @@ python -m ruff check scripts/
 
 | 項目 | 値 |
 |---|---|
-| **テスト数** | **645 passed** |
+| **テスト数** | 件数は `scripts/test/` が SSoT |
 | **カバレッジ** | fail_under=80 |
 | **mypy strict** | 111 source files checked |
 | **ruff** | 有効 |
@@ -225,6 +225,11 @@ python -m ruff check scripts/
 ---
 
 ## Changelog
+
+### v1.2.0 (2026-08-25)
+
+- **lint の拡張**: ruff の select を `E,W,F,I` から `E4,E7,E9,F,I,UP,N,B,SIM,PTH` の 10 集合へ広げ、出た指摘を 0 にした（大半は `typing.Optional` 等から組込み総称・`X | None` への書き換え。`rule_engine` の `zip` に `strict=True`、`archive_orchestrator` の投げ直しに `from e`）
+- **formatter の統一**: ワークスペース既定（88 桁・クオート正規化）へ再整形。挙動の変更なし
 
 ### v1.1.0 (2026-07-04)
 
@@ -262,5 +267,5 @@ MIT
 - 実装環境: Claude Code + Plugins-Weave
 
 参照プラグイン:
-- `[wiki](skills/wiki/SKILL.md)` (Karpathy 式パーソナル wiki) — 原型
+- `wiki` (Karpathy 式パーソナル wiki) — 原型
 - `[EpisodicRAG](../../plugins-weave/EpisodicRAG/)` — Clean Architecture × TDD パターン提供

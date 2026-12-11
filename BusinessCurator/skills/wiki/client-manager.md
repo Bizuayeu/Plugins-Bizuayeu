@@ -6,13 +6,13 @@ description: 得意先エンティティ CRUD（add/edit/remove）。法人名�
 # client-manager
 
 得意先（発注者側法人）のマスタデータ管理スキルです。
-案件を跨いで関係が継続する主体なので、ドメインベースの triage を効かせるための情報収集を重視します。
+案件を跨いで関係が継続する主体なので、triage の照合語（canonical・aliases）を厚くするための情報収集を重視します。
 
 ## 責務
 
 - 新規得意先の登録（slug, canonical, aliases, ドメイン）
 - 既存得意先の編集（キーパーソン追加、ドメイン変更）
-- 取引終了時の論理削除（archived フラグ）
+- 取引終了時の論理削除（`archive_status: removed`）
 
 ## 対話パターン
 
@@ -20,10 +20,10 @@ description: 得意先エンティティ CRUD（add/edit/remove）。法人名�
 
 1. **法人名（canonical）**: 「株式会社□□不動産」
 2. **slug**: `ShikakuFudosan` 等の ASCII（自動推測 + ユーザー確認）
-3. **メールドメイン**: `shikaku.co.jp` 等。triage の from ベース判定に使用
+3. **メールドメイン**: `shikaku.co.jp` 等
 4. **エイリアス**: 略称、担当者名等
 
-ドメインは aliases に含めることで triage_cli が自動でルール化します。
+triage_cli は canonical と aliases から件名（subject）照合のルールだけを自動で作ります。ドメインを aliases に含めても、件名にドメインが出たメールにしか当たりません（from での判定は未実装）。
 
 ## CLI 呼び出し
 

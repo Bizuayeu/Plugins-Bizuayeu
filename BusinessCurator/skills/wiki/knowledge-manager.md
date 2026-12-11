@@ -74,4 +74,4 @@ python -m interfaces.resolver_cli remove \
 ## エラー対応
 
 - duplicate → 既存カテゴリへの edit を提案
-- knowledge シャードは案件と直交する分類軸なので、安易に削除せず archived フラグで残すことを推奨
+- knowledge シャードは案件と直交する分類軸なので、安易に削除せず `archive_status: removed`（論理削除）で残すことを推奨

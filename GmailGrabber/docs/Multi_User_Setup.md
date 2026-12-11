@@ -182,13 +182,17 @@ PYTHONPATH=scripts python -m interfaces.multi_backup_cli \
 
 ## BusinessWiki との連携
 
-バックアップ完了後、BusinessCurator の `/wiki-ingest` で raw-entries/ に流し込めます:
+バックアップ完了後、BusinessCurator の `/wiki-ingest` で raw-entries/ に流し込めます。`--source` が受けるのはファイル 1 つだけ（ディレクトリを渡すと exit 1）なので、.eml は 1 件ずつ渡します:
 
 ```bash
-cd C:/Users/anyth/.claude/plugins/cache/plugins-bizuayeu/BusinessCurator/1.0.0/scripts
-python -m interfaces.ingest_cli \
-  --plugin-root '/path/to/workspace/BusinessWiki' \
-  --source '/path/to/workspace/BusinessWiki/data/2026-04'
+cd <BusinessCurator>/scripts
+for f in /path/to/workspace/BusinessWiki/data/2026-04/*.eml; do
+  python -m interfaces.ingest_cli \
+    --plugin-root '/path/to/workspace/BusinessWiki' \
+    --source "$f"
+done
 ```
+
+`--format mbox` で取得した場合は、出力された .mbox ファイル 1 つを `--source` に渡します。
 
 その後 `/wiki-triage` → `/wiki-absorb projects` で 4シャード wiki に編み込みます。

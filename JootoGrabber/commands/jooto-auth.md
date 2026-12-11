@@ -24,7 +24,7 @@ PYTHONPATH=scripts python -m interfaces.auth_cli
 ```json
 {
   "status": "ok",
-  "base_url": "https://app.jooto.com",
+  "base_url": "https://api.jooto.com",
   "boards_total": 30
 }
 ```

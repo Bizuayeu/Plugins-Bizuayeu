@@ -21,7 +21,8 @@ PYTHONPATH=scripts python -m interfaces.multi_backup_cli \
   [--from-addr ADDR] [--subject TEXT] [--label NAME] \
   [--has-attachment] [--raw-query "q"] \
   [--max-messages-per-user N] \
-  [--no-resume]
+  [--no-resume] \
+  [--state-dir <path>] [--config-dir <path>]
 ```
 
 ## パラメータ
@@ -34,6 +35,8 @@ PYTHONPATH=scripts python -m interfaces.multi_backup_cli \
 - 他: `--from-addr`, `--to-addr`, `--subject`, `--label`, `--has-attachment`, `--raw-query`
 - `--max-messages-per-user`: 各ユーザーごとの取得上限
 - `--no-resume`: 前回の state を無視して新規実行
+- `--state-dir`: 再開用 state の置き場（デフォルト: config ディレクトリ配下の `multi_state/`）
+- `--config-dir`: config ディレクトリ（デフォルト: Platform 固有）
 
 ## 前提条件
 
@@ -75,7 +78,7 @@ PYTHONPATH=scripts python -m interfaces.multi_backup_cli \
 
 ## 中断・再開
 
-- デフォルトで `~/.config/gmailgrabber/multi_state/` に進行状態が保存される
+- デフォルトで config ディレクトリ配下の `multi_state/` に進行状態が保存される（config ディレクトリは Windows が `%APPDATA%/GmailGrabber`、Unix が `~/.config/gmailgrabber`。`--config-dir` で上書き可）
 - 同じコマンド再実行 → 完了済みユーザーはスキップ、未完了ユーザーの未取得分を追加取得
 - `message_id_index` は全 plan で継続するため、再開時も dedup が効く
 - 完全にやり直したい場合は `--no-resume`
