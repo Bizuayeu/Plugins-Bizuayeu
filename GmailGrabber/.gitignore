@@ -17,6 +17,7 @@ htmlcov/
 client_secret*.json
 token*.json
 sa_key*.json
+sa-key*.json
 *service-account*.json
 credentials/
 *.token
