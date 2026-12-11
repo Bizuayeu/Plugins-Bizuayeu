@@ -83,19 +83,18 @@ class IndexGeneratorService:
 
         return counts
 
-    def regenerate_shard(self, kind: ShardKind) -> int:
+    def regenerate_shard(self, kind: ShardKind, include_archived: bool = False) -> int:
         """
         特定シャードの `_index.md` のみ再生成（ルートは更新しない）
 
         Args:
             kind: 対象シャード
+            include_archived: 論理削除レコードを含めるか
 
         Returns:
             出力したエントリ件数
         """
-        entries = [
-            e for e in self._load_entries(include_archived=False) if e.shard == kind
-        ]
+        entries = [e for e in self._load_entries(include_archived) if e.shard == kind]
         entries.sort(key=lambda e: e.canonical)
         content = self._formatter.format_shard(kind, entries)
         self._file_repo.save_shard_index(kind, content)

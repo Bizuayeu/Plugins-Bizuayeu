@@ -55,7 +55,7 @@ manager は `[project-manager.md](project-manager.md)` / `[client-manager.md](cl
 |---|---|---|
 | `/wiki-project-add` | project-manager | 案件を新規登録 |
 | `/wiki-project-edit` | project-manager | 案件のメタデータ更新 |
-| `/wiki-project-close` | project-manager | 案件を完了マーク（archive 発動準備） |
+| `/wiki-project-close` | project-manager | 案件を取消として論理削除（完工は `/wiki-archive`） |
 | `/wiki-client-add` | client-manager | 得意先を登録 |
 | `/wiki-client-edit` | client-manager | 得意先を編集 |
 | `/wiki-client-remove` | client-manager | 得意先を論理削除 |

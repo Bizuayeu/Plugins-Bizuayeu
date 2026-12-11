@@ -12,7 +12,7 @@ description: 案件エンティティ CRUD（add/edit/close）。物件識別子
 
 - 新規案件の登録（slug, canonical, aliases, target_path）
 - 既存案件のメタデータ編集
-- 完工案件のクローズマーキング（archive 発動準備）
+- 取消案件のクローズ（論理削除。完工は `/wiki-archive` が担う）
 - すべての変更を `_alias_resolver.md` に反映
 
 ## 対話パターン
@@ -51,7 +51,7 @@ python -m interfaces.resolver_cli edit \
   --remove-aliases "<削除alias>"
 ```
 
-### close（論理削除）
+### close（取消の論理削除）
 
 ```bash
 python -m interfaces.resolver_cli remove \
@@ -59,7 +59,7 @@ python -m interfaces.resolver_cli remove \
   --id projects/<Slug>
 ```
 
-実ファイル移動は `[archive.md](archive.md)` 経由で行います。close は resolver 上の archived フラグのみ立てます。
+close は `archive_status` を `removed` にするだけで、実ファイルは動きません。完工は `[archive.md](archive.md)`（`/wiki-archive`）だけで行い、close した案件は `/wiki-archive` できません。今の CLI では close を戻せないので、戻すときは `_alias_resolver.md` を手で直します。
 
 ## 後処理
 

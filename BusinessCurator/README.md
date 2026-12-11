@@ -226,6 +226,13 @@ python -m ruff check scripts/
 
 ## Changelog
 
+### v1.2.1 (2026-12-11)
+
+- **`/wiki-verify-links` が案件の本文を検査する**: `_` 始まりの md を全部読み飛ばしていたため、`_project.md`（shards / archive）と知見カテゴリの `_index.md` の wikilink が検査されていなかった。読み飛ばすのは生成物（`shards/<kind>/_index.md`・`_root.md`・`_alias_resolver.md`）だけにした
+- **`/wiki-index-rebuild --shard <kind> --include-archived`**: 単一シャードでは `--include-archived` が無視され、常に active だけを出していた。単一シャードでも効くようにした（既定は今まで通り active のみ）
+- **triage の LLM 分類を構造化出力へ**（2026-09-04、1.2.0 の後に版なしで入った分）: `claude -p` に `--output-format json --json-schema` を渡し、category を 4 シャードの enum に固定。応答は封筒の `structured_output` を読み、封筒が不正なら `TriageError`。以前の大文字小文字を畳む突合は無くなった
+- **文書**: `/wiki-project-close` を v4 の意味に合わせた（取消の論理削除＝`archive_status` を removed にする。完工は `/wiki-archive` だけで行い、close した案件はアーカイブできない）。`/wiki-jooto-absorb` の wiki の呼び名を BusinessWiki（運用インスタンス）にそろえ、入力の置き場を `/jooto-backup` の `--output` に合わせた。ほかに `archive_status` の書き方・stale になる wikilink・件名だけの triage ルール・CLI 出力の節などを実体に合わせた
+
 ### v1.2.0 (2026-08-25)
 
 - **lint の拡張**: ruff の select を `E,W,F,I` から `E4,E7,E9,F,I,UP,N,B,SIM,PTH` の 10 集合へ広げ、出た指摘を 0 にした（大半は `typing.Optional` 等から組込み総称・`X | None` への書き換え。`rule_engine` の `zip` に `strict=True`、`archive_orchestrator` の投げ直しに `from e`）

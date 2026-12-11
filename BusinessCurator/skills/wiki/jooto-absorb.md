@@ -5,7 +5,7 @@ description: Jooto タスク状態を project shard の ## Jooto セクション
 
 # jooto-absorb
 
-JootoGrabber 出力（`data/jooto/{id}_{slug}/`）を MeguruWiki project shard に吸収する方針スキル。
+JootoGrabber 出力（`data/jooto/{id}_{slug}/`）を BusinessWiki（運用インスタンス）の project shard に吸収する方針スキル。
 `/wiki-jooto-absorb` 実行時に Claude が直接読んで実行します。
 
 ---
@@ -20,7 +20,7 @@ JootoGrabber 出力（`data/jooto/{id}_{slug}/`）を MeguruWiki project shard �
 
 ## 入出力
 
-**入力**: `JootoGrabber/data/jooto/{id}_{slug}/`
+**入力**: `/jooto-backup` の出力先（`--output`、既定は実行時の CWD から見た `data/jooto`）の `{id}_{slug}/`
 - `board.json` — board メタ情報（`id`, `title`, `archived`, `updated_at`）
 - `tasks.json` — タスク配列。主要フィールド:
   - `id`, `task_number`（表示用番号）, `name`（タスク名。`title` ではない）

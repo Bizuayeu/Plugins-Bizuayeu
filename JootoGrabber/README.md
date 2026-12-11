@@ -7,6 +7,10 @@ Jooto API からボード/タスクを取得し、BusinessCurator が吸収可�
 - 設計: Clean Architecture + TDD（開発規範は [Plugins-Weave](https://github.com/Bizuayeu/Plugins-Weave) の ConsiderateCoder プラグイン `skills/dev-rules`・`skills/ops-rules` を参照）
 - 実装計画: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 
+> **Jooto の提供終了**: 運営元の株式会社 PR TIMES は 2026-08-06 に、Jooto の一般提供を **2027-07-31 で終了**すると発表した。新規の利用登録・有料契約は発表の同日（2026-08-06）に受付を終えている。Jooto 上に保存されたデータは、提供終了に伴い削除される。それまでに `/jooto-backup` で退避すること。
+>
+> 出典: [PR TIMES のプレスリリース](https://prtimes.jp/main/html/rd/p/000001691.000000112.html)（2026-08-06）、[利用者向けの案内（PDF）](https://www.jooto.com/wp-content/uploads/2026/08/Jooto_Service_Termination_Guide.pdf)（2026-08-31。データの削除はこちら）
+
 ## Status
 
 **Stage 1-3 完了**（Auth & Client Foundation / Board & Task Fetching / Incremental Sync）。Stage 4 (Rate Limit & Reliability) / Stage 5 (BusinessCurator 連携フォーマット) は未着手 — 詳細は [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)

@@ -35,4 +35,4 @@ python -m interfaces.resolver_cli add \
 
 - [project-manager.md](../skills/wiki/project-manager.md): 詳細な対話パターンとテンプレート
 - `/wiki-project-edit`: 既存案件の編集
-- `/wiki-project-close`: 完了マーク
+- `/wiki-project-close`: 取消の論理削除（完工は `/wiki-archive`）

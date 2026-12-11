@@ -44,6 +44,7 @@ python -m interfaces.index_cli rebuild --plugin-root <path> --shard projects
 
 ### `--include-archived`
 `archive_status` が `active` 以外（`completed` / `removed`）のレコードも `_index.md` に含める。
+`--shard <kind>` と併用すると、そのシャードの `_index.md` だけをこの条件で再生成する。
 
 ```bash
 python -m interfaces.index_cli rebuild --plugin-root <path> --include-archived

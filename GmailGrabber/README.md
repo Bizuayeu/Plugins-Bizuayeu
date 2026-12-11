@@ -1,4 +1,4 @@
-# GmailGrabber (v0.3.0)
+# GmailGrabber (v0.3.1)
 
 Clean Architecture × TDD で構築する Gmail バックアップツール。
 個人 OAuth 認証と Workspace Service Account + DWD (Domain-Wide Delegation) の
@@ -151,6 +151,11 @@ python -m ruff format scripts/
 ---
 
 ## Changelog
+
+### v0.3.1 (2026-12-11)
+
+- **`.gitignore`**: GmailGrabber 直下の json を全部弾く（`/*.json`）。Google が鍵のダウンロード時に付ける既定名（`<プロジェクト ID>-<ハッシュ>.json`）を捕まえるため。README の例の名 `sa-key*.json` も弾く
+- **文書を実体に合わせた**: `/gmail-auth` で `--client-secret` が要ること、`/gmail-multi-backup` の引数名（`--service-account-key` / `--impersonate-users`）、`--config-dir` 等の引数、token と state の OS ごとの保存先、`/wiki-ingest` へは .eml を 1 ファイルずつ渡すこと
 
 ### v0.3.0 (2026-08-25)
 

@@ -96,7 +96,9 @@ def _handle_rebuild(service: IndexGeneratorService, args: argparse.Namespace) ->
         counts = service.regenerate_all(include_archived=args.include_archived)
         output_json({"status": "ok", "action": "rebuild_all", "counts": counts})
     else:
-        count = service.regenerate_shard(args.shard)
+        count = service.regenerate_shard(
+            args.shard, include_archived=args.include_archived
+        )
         output_json(
             {
                 "status": "ok",

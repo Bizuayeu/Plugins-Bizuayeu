@@ -30,6 +30,11 @@ from pathlib import Path
 
 from application.quality.wikilink_verifier import WikilinkVerifier
 from application.resolver.resolver_service import ResolverService
+from domain.constants import (
+    ALIAS_RESOLVER_FILENAME,
+    ROOT_WIKI_FILENAME,
+    SHARDS_DIR_NAME,
+)
 from infrastructure.path_resolver import PathResolver
 from infrastructure.repositories.alias_resolver_repository import (
     MarkdownAliasResolverRepository,
@@ -40,12 +45,30 @@ __all__ = ["main"]
 
 _WIKILINK_RE = re.compile(r"\[\[([^\]]+)\]\]")
 
+# IndexFileRepository が `shards/<kind>/` 直下に書く生成物の名
+_GENERATED_INDEX_FILENAME = "_index.md"
+
 
 def _make_verifier(plugin_root: Path) -> WikilinkVerifier:
     resolver = PathResolver(plugin_root)
     repo = MarkdownAliasResolverRepository(file_path=resolver.alias_resolver_path)
     svc = ResolverService(repo)
     return WikilinkVerifier(svc)
+
+
+def _is_generated(plugin_root: Path, md_file: Path) -> bool:
+    """
+    生成物か（wikilink 検査の対象外）
+
+    `_project.md` や知見カテゴリの `shards/knowledge/<Slug>/_index.md` は本文なので
+    検査する。index_cli が書く `_index.md` はシャード直下（とルート）だけ。
+    """
+    if md_file.name in (ROOT_WIKI_FILENAME, ALIAS_RESOLVER_FILENAME):
+        return True
+    return (
+        md_file.name == _GENERATED_INDEX_FILENAME
+        and md_file.parent.parent == plugin_root / SHARDS_DIR_NAME
+    )
 
 
 def _scan_wikilinks(plugin_root: Path) -> list[tuple[str, str]]:
@@ -55,7 +78,7 @@ def _scan_wikilinks(plugin_root: Path) -> list[tuple[str, str]]:
         if not search_dir.exists():
             continue
         for md_file in search_dir.rglob("*.md"):
-            if md_file.name.startswith("_"):
+            if _is_generated(plugin_root, md_file):
                 continue
             try:
                 content = md_file.read_text(encoding="utf-8")

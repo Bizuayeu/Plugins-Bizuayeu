@@ -44,4 +44,4 @@ python -m interfaces.archive_cli plan \
 ## 関連
 
 - [archive.md](../skills/wiki/archive.md): 対話フロー詳細
-- `/wiki-project-close`: archived フラグだけ立てる軽量版
+- `/wiki-project-close`: 取消の論理削除（close した案件はアーカイブできない）

@@ -19,6 +19,9 @@ token*.json
 sa_key*.json
 sa-key*.json
 *service-account*.json
+# Google がダウンロード時に付ける鍵の既定名（<プロジェクト ID>-<ハッシュ>.json）も捕まえる。
+# 追跡する json は .claude-plugin/plugin.json だけで、直下には無い
+/*.json
 credentials/
 *.token
 .oauth_cache/

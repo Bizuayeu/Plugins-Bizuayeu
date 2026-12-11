@@ -1,11 +1,11 @@
 ---
 name: wiki-project-close
-description: 案件を完了マーク（archived フラグ）。実ファイル移動は /wiki-archive で行う。
+description: 案件を取消として論理削除する（archive_status を removed にする）。完工は /wiki-archive で行い、close した案件は /wiki-archive できない。
 ---
 
 # /wiki-project-close
 
-案件を resolver 上で論理削除（archived = True）します。実ファイル移動は伴いません。
+案件を resolver 上で論理削除（`archive_status: removed`）します。取消・登録の誤りなど、完工せずに外す案件に使います。実ファイルは動きません。
 
 ## 動作
 
@@ -25,10 +25,11 @@ python -m interfaces.resolver_cli remove \
 
 ## 注意
 
-このコマンドは resolver の archived フラグのみを立てます。
-実際のファイル移動と知見抽出は `/wiki-archive` で行います。
+- 案件の完工は `/wiki-archive` だけで行います（完工確認・知見抽出・`archive/projects/` への移動）。このコマンドは完工の前段ではありません
+- close した案件は `/wiki-archive` できません（`removed` のレコードは完工アーカイブ不可）
+- 今の CLI には close を戻すコマンドがありません。戻すときは `_alias_resolver.md` を手で直します
 
 ## 関連
 
 - [project-manager.md](../skills/wiki/project-manager.md)
-- `/wiki-archive`: ファイル移動 + 知見抽出を伴うアーカイブ
+- `/wiki-archive`: 完工案件のアーカイブ（ファイル移動 + 知見抽出）

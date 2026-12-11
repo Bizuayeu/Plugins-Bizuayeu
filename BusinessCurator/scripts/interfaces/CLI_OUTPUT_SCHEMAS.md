@@ -260,7 +260,7 @@ python -m interfaces.index_cli rebuild --plugin-root <path> [--shard all|<kind>]
 ```
 
 オプション:
-- `--include-archived`: `archive_status` が `completed` / `removed` のレコードも含める。効くのは `--shard all` の時だけ（単一シャードは常に `active` のみ）
+- `--include-archived`: `archive_status` が `completed` / `removed` のレコードも含める（`--shard all` でも単一シャードでも効く）
 
 ### 失敗ケース
 
@@ -276,7 +276,7 @@ python -m interfaces.quality_cli verify-wikilinks --plugin-root <path>
 
 ### verify-wikilinks
 
-`shards/` と `archive/` 配下の `.md`（`_` で始まるファイルを除く）から `[[...]]` を抜き出し、resolver と突き合わせる。判定規則は `commands/wiki-verify-links.md` を参照。
+`shards/` と `archive/` 配下の `.md`（生成物の `shards/<kind>/_index.md`・`_root.md`・`_alias_resolver.md` を除く。`_project.md` と知見カテゴリの `_index.md` は検査する）から `[[...]]` を抜き出し、resolver と突き合わせる。判定規則は `commands/wiki-verify-links.md` を参照。
 
 ```json
 {
